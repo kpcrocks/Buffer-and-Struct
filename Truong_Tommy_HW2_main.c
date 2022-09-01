@@ -15,10 +15,11 @@
 
 #include <stdio.h>
 #include <string.h>
+#include <assignment2.h>
 
 int main( int argc, char *argv[]) {
    
-    printf("hello");   
+    printf("%d\n",BLOCK_SIZE);   
 
     return 0;
 }
