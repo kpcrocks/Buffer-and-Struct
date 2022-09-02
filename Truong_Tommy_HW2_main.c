@@ -23,7 +23,8 @@
 int main( int argc, char *argv[]) {
    
     // allocating memory 
-    personalInfo *myInfo = malloc(BLOCK_SIZE * sizeof(personalInfo));
+    struct personalInfo *myInfo;
+    myInfo = (struct personalInfo*) malloc(sizeof(struct personalInfo));
     
     // populating information
     myInfo->firstName = argv[1];
