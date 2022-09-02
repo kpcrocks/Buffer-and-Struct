@@ -23,11 +23,11 @@
 int main( int argc, char *argv[]) {
    
     // allocating memory 
-    personalInfo *myInfo = malloc(BLOCK_SIZE * sizeof(personalInfo));
+    personalInfo *myInfo = malloc(sizeof(personalInfo));
     
     // populating information
     myInfo->firstName = argv[1];
-    myInfo->lastName = argv[2];
+    myInfo->lastName = argv[3];
     myInfo->studentID = 913660519;
     myInfo->level = JUNIOR;
     myInfo->languages = KNOWLEDGE_OF_CPLUSPLUS + KNOWLEDGE_OF_HTML + \
@@ -35,9 +35,8 @@ int main( int argc, char *argv[]) {
      KNOWLEDGE_OF_JAVASCRIPT;
 
     // -1 for null terminating character
-    strncpy(myInfo->message,argv[3], sizeof(myInfo->message)-1);
+    strncpy(myInfo->message,argv[3], sizeof(myInfo->message)-2);
         
-
 
     //printf("writePersonalInfo(myInfo): %d\n", writePersonalInfo(myInfo));
     writePersonalInfo(myInfo);
