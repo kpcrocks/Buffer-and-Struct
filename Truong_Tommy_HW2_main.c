@@ -36,7 +36,8 @@ int main( int argc, char *argv[]) {
 
     // -1 for null terminating character
     strncpy(myInfo->message,argv[3], sizeof(myInfo->message)-1);
-    
+        
+
 
     //printf("writePersonalInfo(myInfo): %d\n", writePersonalInfo(myInfo));
     writePersonalInfo(myInfo);
