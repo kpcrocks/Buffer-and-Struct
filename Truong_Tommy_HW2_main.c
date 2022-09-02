@@ -22,11 +22,8 @@
 
 int main( int argc, char *argv[]) {
    
-    printf("\nBLOCK_SIZE IS %d\n",BLOCK_SIZE);   
-
     // allocating memory 
-    personalInfo *myInfo = malloc(sizeof(personalInfo));
-    printf("Size of myInfo is %lu\n",sizeof(*myInfo));
+    personalInfo *myInfo = malloc(BLOCK_SIZE * sizeof(personalInfo));
     
     // populating information
     myInfo->firstName = argv[1];
@@ -37,34 +34,16 @@ int main( int argc, char *argv[]) {
      KNOWLEDGE_OF_MIPS_ASSEMBLER + KNOWLEDGE_OF_JAVA + KNOWLEDGE_OF_PYTHON + \
      KNOWLEDGE_OF_JAVASCRIPT;
 
-    printf("strlen(argv[3]): %lu\n", strlen(argv[3]));
-    printf("myInfo->message: %s\n", myInfo->message);
-
-    //printf("sizeof(myInfo->message): %lu\n", sizeof(myInfo->message));
-    printf("myInfo->message[100]: %s\n", myInfo->message);
-
-    char temp[10];
-    strncpy(temp,argv[3], 10);
-    printf("temp is %s",temp);
-
     // -1 for null terminating character
-    strncpy(myInfo->message,argv[3], sizeof(myInfo->message));
-    //printf("myInfo->message[100]: %s\n", myInfo->message);
+    strncpy(myInfo->message,argv[3], sizeof(myInfo->message)-1);
+    
 
-    //printf("myInfo->message[100]: %c\n", myInfo->message[99]);
+    //printf("writePersonalInfo(myInfo): %d\n", writePersonalInfo(myInfo));
+    writePersonalInfo(myInfo);
 
-    //printf("sizeof(myInfo->message): %lu\n", sizeof(myInfo->message));
 
-
-    // printf("myInfo: %lu\n", sizeof(*myInfo));
-    // printf("myInfo.firstName: %s\n", myInfo->firstName);
 
     free(myInfo);
-    
-    // used this print statement to confirm if the memory is actually freed
-    //printf("myInfo after free: %lu\n", sizeof(*myInfo));
-    //printf("myInfo.firstName: %s\n", myInfo->firstName);
-
 
     return 0;
 }
