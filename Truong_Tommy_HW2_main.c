@@ -37,16 +37,21 @@ int main( int argc, char *argv[]) {
 
 
     // -1 for null terminating character
-    strncpy(myInfo->message,argv[3], sizeof(myInfo->message)-1);
+    strncpy(myInfo->message,argv[4], sizeof(myInfo->message)-1);
     strcat(myInfo->message, "\0");
 
+    int i = 2;
+    //while (argv[i] != NULL || i < 101){
+        //strcat(myInfo->message, argv[i]);
+        //i++;
+    //}
 
-
-    printf("\nstringlength: %ld\n", strlen(myInfo->message));
+    // printf("\nstringlength: %ld\n", strlen(myInfo->message));
 
     //printf("writePersonalInfo(myInfo): %d\n", writePersonalInfo(myInfo));
-    //writePersonalInfo(myInfo);
+    writePersonalInfo(myInfo);
 
+    printf("myInfo->message: %s\n", myInfo->message);
     
     
 
