@@ -28,6 +28,7 @@ int main( int argc, char *argv[]) {
     myInfo = (struct personalInfo*) malloc(sizeof(struct personalInfo));
     char * buffer= malloc(sizeof(char) * BLOCK_SIZE);
     char * temp= malloc(sizeof(char) * BLOCK_SIZE); //unsure of how big this should be
+    int sizeLeft;
 
 
     // populating information
@@ -45,28 +46,42 @@ int main( int argc, char *argv[]) {
         return -1;
     }
 
-    // writePersonalInfo returns 0 so success
-    // printf("writePersonalInfo(myInfo): %d\n", writePersonalInfo(myInfo));
 
-    //printf("myInfo->message: %s\n", myInfo->message);
-
-
-
-    //strncpy(buffer, myInfo->message, sizeof(myInfo->message));
-    int spaceLeft;
-    while(strlen(buffer) < BLOCK_SIZE){
-        strcat(temp, getNext());
+    strcpy(temp, getNext());
+    while(temp != NULL){
         
-        printf("temp: %s\n", temp);
+        strcat(buffer, temp);
+        sizeLeft = BLOCK_SIZE - strlen(buffer);
+        printf("sizeLeft: %d\n", sizeLeft);
+
+        strcpy(temp, getNext());
+        if (strlen(temp) > sizeLeft){
+            strncat(buffer, temp, sizeLeft);
+
+            // commit and reset buffer to empty string. 
+            // this is so the buffer can take in the next block of characters.
+            commitBlock(buffer);
+            printf("buffer: %s\n", buffer);
+            strcpy(buffer, "");
+
+            // copy the remaining letters that were cut off 
+            // from temp into new buffer
+            strcpy(buffer, &temp[sizeLeft]);
+            sizeLeft = BLOCK_SIZE - strlen(buffer);
+
+        }
+
         
-        spaceLeft = BLOCK_SIZE - strlen(buffer);
-        //printf("spaceLeft: %d\n", spaceLeft);
+        strcpy(temp, getNext());
+        //printf("temp: %s\n", temp);
+
+        
     }
 
-    //printf("buffer: %s\n", buffer);
+  
 
 
-
+    free(temp);
     free(myInfo);
     free(buffer);
 
