@@ -22,10 +22,14 @@
 
 int main( int argc, char *argv[]) {
    
+
     // allocating memory 
     struct personalInfo *myInfo;
     myInfo = (struct personalInfo*) malloc(sizeof(struct personalInfo));
-    
+    // creating a temp to take 100 characters
+    char *temp = (char *)malloc(sizeof(char) * (200));
+
+
     // populating information
     myInfo->firstName = argv[1];
     myInfo->lastName = argv[2];
@@ -36,24 +40,27 @@ int main( int argc, char *argv[]) {
      KNOWLEDGE_OF_JAVASCRIPT;
 
 
-    // -1 for null terminating character
-    strncpy(myInfo->message,argv[4], sizeof(myInfo->message)-1);
-    strcat(myInfo->message, "\0");
+    // populating temp with characters from arguments
+    for (int i = 3; argv[i] != NULL ; i++)
+    {      
+        // append into temp
+        strcat(temp, argv[i]);
+        strcat(temp, " ");
+        printf("strlen(temp): %ld\n", strlen(temp));
+        // this only grabs 99 characters into temp
+        // if (strlen(temp) > 100){
+        //     break;
+        // }
+    }
 
-    int i = 2;
-    //while (argv[i] != NULL || i < 101){
-        //strcat(myInfo->message, argv[i]);
-        //i++;
-    //}
 
-    // printf("\nstringlength: %ld\n", strlen(myInfo->message));
-
-    //printf("writePersonalInfo(myInfo): %d\n", writePersonalInfo(myInfo));
+    // copying temp into message
+    strncpy( myInfo->message,temp, sizeof(myInfo->message));
     writePersonalInfo(myInfo);
+    
 
     printf("myInfo->message: %s\n", myInfo->message);
-    
-    
+
 
     free(myInfo);
 
