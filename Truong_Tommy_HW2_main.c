@@ -26,8 +26,8 @@ int main( int argc, char *argv[]) {
     // allocating memory 
     struct personalInfo *myInfo;
     myInfo = (struct personalInfo*) malloc(sizeof(struct personalInfo));
-    // creating a temp to take 100 characters
-    char *temp = (char *)malloc(sizeof(char) * (200));
+    char * buffer= malloc(sizeof(char) * BLOCK_SIZE);
+    char * temp= malloc(sizeof(char) * BLOCK_SIZE); //unsure of how big this should be
 
 
     // populating information
@@ -38,31 +38,37 @@ int main( int argc, char *argv[]) {
     myInfo->languages = KNOWLEDGE_OF_CPLUSPLUS + KNOWLEDGE_OF_HTML + \
      KNOWLEDGE_OF_MIPS_ASSEMBLER + KNOWLEDGE_OF_JAVA + KNOWLEDGE_OF_PYTHON + \
      KNOWLEDGE_OF_JAVASCRIPT;
-
-
-    // populating temp with characters from arguments
-    for (int i = 3; argv[i] != NULL ; i++)
-    {      
-        // append into temp
-        strcat(temp, argv[i]);
-        strcat(temp, " ");
-        printf("strlen(temp): %ld\n", strlen(temp));
-        // this only grabs 99 characters into temp
-        // if (strlen(temp) > 100){
-        //     break;
-        // }
+    strncpy( myInfo->message,argv[3], sizeof(myInfo->message));
+    // overthought this so much made a whole loop just for something so simple.
+    
+    if(writePersonalInfo(myInfo) != 0){
+        return -1;
     }
 
+    // writePersonalInfo returns 0 so success
+    // printf("writePersonalInfo(myInfo): %d\n", writePersonalInfo(myInfo));
 
-    // copying temp into message
-    strncpy( myInfo->message,temp, sizeof(myInfo->message));
-    writePersonalInfo(myInfo);
-    
+    //printf("myInfo->message: %s\n", myInfo->message);
 
-    printf("myInfo->message: %s\n", myInfo->message);
+
+
+    //strncpy(buffer, myInfo->message, sizeof(myInfo->message));
+    int spaceLeft;
+    while(strlen(buffer) < BLOCK_SIZE){
+        strcat(temp, getNext());
+        
+        printf("temp: %s\n", temp);
+        
+        spaceLeft = BLOCK_SIZE - strlen(buffer);
+        //printf("spaceLeft: %d\n", spaceLeft);
+    }
+
+    //printf("buffer: %s\n", buffer);
+
 
 
     free(myInfo);
+    free(buffer);
 
     return 0;
 }
