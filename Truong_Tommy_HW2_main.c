@@ -26,9 +26,10 @@ int main( int argc, char *argv[]) {
     // allocating memory 
     struct personalInfo *myInfo;
     myInfo = (struct personalInfo*) malloc(sizeof(struct personalInfo));
-    char * buffer= malloc(sizeof(char) * BLOCK_SIZE);
-    char * temp= malloc(sizeof(char) * BLOCK_SIZE); //unsure of how big this should be
+    char * buffer = malloc(sizeof(char) * BLOCK_SIZE);
+    char * temp = malloc(sizeof(char) * BLOCK_SIZE); //unsure of how big this should be
     int sizeLeft;
+   
 
 
     // populating information
@@ -68,15 +69,18 @@ int main( int argc, char *argv[]) {
             // from temp into new buffer
             strcpy(buffer, &temp[sizeLeft]);
             sizeLeft = BLOCK_SIZE - strlen(buffer);
-
+            break;
         }
 
         
-        strcpy(temp, getNext());
-        //printf("temp: %s\n", temp);
-
-        
+         
     }
+
+    
+
+    
+    
+    
 
   
 
