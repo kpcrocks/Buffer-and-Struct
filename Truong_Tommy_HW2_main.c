@@ -29,6 +29,7 @@ int main( int argc, char *argv[]) {
     char * buffer = malloc(sizeof(char) * BLOCK_SIZE);
     char * temp = malloc(sizeof(char) * BLOCK_SIZE); //unsure of how big this should be
     int sizeLeft;
+    int *ptr = temp;
    
 
 
@@ -48,33 +49,49 @@ int main( int argc, char *argv[]) {
     }
 
 
-    strcpy(temp, getNext());
-    while(temp != NULL){
+    // put the string into temp to test before transfering into buffer
+    // strcpy(temp, getNext());
+    // while(1){
         
-        strcat(buffer, temp);
-        sizeLeft = BLOCK_SIZE - strlen(buffer);
-        printf("sizeLeft: %d\n", sizeLeft);
-
-        strcpy(temp, getNext());
-        if (strlen(temp) > sizeLeft){
-            strncat(buffer, temp, sizeLeft);
-
-            // commit and reset buffer to empty string. 
-            // this is so the buffer can take in the next block of characters.
-            commitBlock(buffer);
-            printf("buffer: %s\n", buffer);
-            strcpy(buffer, "");
-
-            // copy the remaining letters that were cut off 
-            // from temp into new buffer
-            strcpy(buffer, &temp[sizeLeft]);
-            sizeLeft = BLOCK_SIZE - strlen(buffer);
-            break;
-        }
-
         
+    //     // transfer string from temp into buffer
+    //     strcat(buffer, temp);
+    //     sizeLeft = BLOCK_SIZE - strlen(buffer);
+    //     //printf("sizeLeft: %d\n", sizeLeft);
+
+    //     // if the size of temp is larger than remaining space in buffer 
+    //     printf("just before\n");
+       
+    //     strcpy(temp, getNext());
+    //     printf("ptr: %s\n", ptr);
+
+    //     if (strlen(temp) > sizeLeft){
+    //         strncat(buffer, temp, sizeLeft);
+
+    //         // commit and reset buffer to empty string. 
+    //         // this is so the buffer can take in the next block of characters.
+    //         commitBlock(buffer);
+    //         //printf("buffer: %s\n", buffer);
+    //         strcpy(buffer, "");
+
+    //         // copy the remaining letters that were cut off 
+    //         // from temp into new buffer
+    //         strcpy(buffer, &temp[sizeLeft]);
+    //         //printf("buffer: %s\n", buffer); 
+    //     }
+
+    //     // use pointers to figure out save the location of the getNext and then 
          
-    }
+    // }
+
+    // while(1){
+        
+    //     ptr = getNext();
+    //     printf("temp: %s\n", temp);
+    // }
+
+    ptr = getNext();
+    printf("ptr: %ls\n", ptr);
 
     
 
