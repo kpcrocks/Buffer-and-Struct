@@ -27,9 +27,10 @@ int main( int argc, char *argv[]) {
     struct personalInfo *myInfo;
     myInfo = (struct personalInfo*) malloc(sizeof(struct personalInfo));
     char * buffer = malloc(sizeof(char) * BLOCK_SIZE);
-    char * temp = malloc(sizeof(char) * BLOCK_SIZE); //unsure of how big this should be
+    //char * temp = malloc(sizeof(char) * BLOCK_SIZE); //unsure of how big this should be TODO REMOVE 
     int sizeLeft;
-    int *ptr = temp;
+
+    const char * ptr;
    
 
 
@@ -84,27 +85,55 @@ int main( int argc, char *argv[]) {
          
     // }
 
+    
+    
     // while(1){
-        
-    //     ptr = getNext();
-    //     printf("temp: %s\n", temp);
+    //     if (ptr != NULL){
+    //         printf("%s\n", ptr);
+    //         ptr = getNext();
+    //     }
+    //     else break;
     // }
 
+
     ptr = getNext();
-    printf("ptr: %ls\n", ptr);
+    while(1){
+        if (ptr != NULL){
+            if (strlen(ptr) > sizeLeft){
+                strncat(buffer, ptr, sizeLeft);
+
+                commitBlock(buffer);
+                strcpy(buffer, "");
+
+                strcpy(buffer, &ptr[sizeLeft]);
+                sizeLeft = BLOCK_SIZE - strlen(buffer);
+
+
+            }else {
+                strcat(buffer, ptr);
+                sizeLeft = BLOCK_SIZE - strlen(buffer);
+            }
+            
+
+
+            ptr = getNext();
+        }
+        else {
+            commitBlock(buffer);
+            break;
+        }
+    }
+    
 
     
-
-    
-    
+   
     
 
   
 
 
-    free(temp);
     free(myInfo);
     free(buffer);
 
-    return 0;
+    return checkIt();
 }
