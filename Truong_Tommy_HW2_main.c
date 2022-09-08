@@ -23,13 +23,14 @@ int main( int argc, char *argv[]) {
    
     personalInfo *myInfo;
     myInfo = (personalInfo*) malloc(sizeof(personalInfo));
-    char * buffer = malloc(sizeof(char) * BLOCK_SIZE);
+    char * buffer = malloc(sizeof(char) * BLOCK_SIZE + 5);
+    memset(buffer,0,1);
     // sizeLeft is the space left inside of buffer before it reaches 256
-    int sizeLeft=0; 
+    int sizeLeft = BLOCK_SIZE - strlen(buffer); 
     // pointer to the address of return value from getNext()
     const char * ptr;
-    const char * ptrToArg3 = argv[3];
    
+    
     myInfo->firstName = argv[1];
     myInfo->lastName = argv[2];
     myInfo->studentID = 913660519;
@@ -46,7 +47,6 @@ int main( int argc, char *argv[]) {
 
     
     // populating buffer with strings from getNext()
-
     ptr = getNext();
     while(1){
         if (ptr != NULL){
