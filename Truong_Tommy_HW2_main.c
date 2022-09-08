@@ -25,7 +25,7 @@ int main( int argc, char *argv[]) {
     myInfo = (personalInfo*) malloc(sizeof(personalInfo));
     char * buffer = malloc(sizeof(char) * BLOCK_SIZE);
     // sizeLeft is the space left inside of buffer before it reaches 256
-    int sizeLeft; 
+    int sizeLeft=0; 
     // pointer to the address of return value from getNext()
     const char * ptr;
     const char * ptrToArg3 = argv[3];
