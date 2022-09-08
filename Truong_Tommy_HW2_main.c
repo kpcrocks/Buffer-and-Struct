@@ -21,7 +21,6 @@
 
 int main( int argc, char *argv[]) {
    
-    // allocating memory 
     personalInfo *myInfo;
     myInfo = (personalInfo*) malloc(sizeof(personalInfo));
     char * buffer = malloc(sizeof(char) * BLOCK_SIZE);
@@ -29,14 +28,14 @@ int main( int argc, char *argv[]) {
     int sizeLeft; 
     // pointer to the address of return value from getNext()
     const char * ptr;
+    const char * ptrToArg3 = argv[3];
    
-    // populating information
     myInfo->firstName = argv[1];
     myInfo->lastName = argv[2];
     myInfo->studentID = 913660519;
     myInfo->level = JUNIOR;
-    myInfo->languages = KNOWLEDGE_OF_CPLUSPLUS + KNOWLEDGE_OF_HTML + \
-     KNOWLEDGE_OF_MIPS_ASSEMBLER + KNOWLEDGE_OF_JAVA + KNOWLEDGE_OF_PYTHON + \
+    myInfo->languages = KNOWLEDGE_OF_CPLUSPLUS + KNOWLEDGE_OF_HTML + 
+     KNOWLEDGE_OF_MIPS_ASSEMBLER + KNOWLEDGE_OF_JAVA + KNOWLEDGE_OF_PYTHON + 
      KNOWLEDGE_OF_JAVASCRIPT;
     strncpy( myInfo->message,argv[3], sizeof(myInfo->message));
     
@@ -45,12 +44,13 @@ int main( int argc, char *argv[]) {
         return -1;
     }
 
-
+    
     // populating buffer with strings from getNext()
+
     ptr = getNext();
     while(1){
         if (ptr != NULL){
-            // when the string size at pointer location is larger than size left
+            // when the string size at pointer location is larger than sizeLeft
             // we would then split the string into 2, concatenate into buffer
             if (strlen(ptr) > sizeLeft){
                 strncat(buffer, ptr, sizeLeft);
@@ -77,11 +77,12 @@ int main( int argc, char *argv[]) {
             commitBlock(buffer);
             break;
         }
+        
     }
-    
 
     free(myInfo);
     free(buffer);
-
+    
     return checkIt();
+
 }
