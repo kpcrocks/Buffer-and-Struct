@@ -19,21 +19,17 @@
 #include "assignment2.h"
 
 
-
 int main( int argc, char *argv[]) {
    
-
     // allocating memory 
-    struct personalInfo *myInfo;
-    myInfo = (struct personalInfo*) malloc(sizeof(struct personalInfo));
+    personalInfo *myInfo;
+    myInfo = (personalInfo*) malloc(sizeof(personalInfo));
     char * buffer = malloc(sizeof(char) * BLOCK_SIZE);
     // sizeLeft is the space left inside of buffer before it reaches 256
     int sizeLeft; 
     // pointer to the address of return value from getNext()
     const char * ptr;
    
-
-
     // populating information
     myInfo->firstName = argv[1];
     myInfo->lastName = argv[2];
@@ -44,47 +40,45 @@ int main( int argc, char *argv[]) {
      KNOWLEDGE_OF_JAVASCRIPT;
     strncpy( myInfo->message,argv[3], sizeof(myInfo->message));
     
+
     if(writePersonalInfo(myInfo) != 0){
         return -1;
     }
 
 
-
+    // populating buffer with strings from getNext()
     ptr = getNext();
     while(1){
         if (ptr != NULL){
+            // when the string size at pointer location is larger than size left
+            // we would then split the string into 2, concatenate into buffer
             if (strlen(ptr) > sizeLeft){
                 strncat(buffer, ptr, sizeLeft);
 
+                // here we commit the filled up buffer and erase after committing
                 commitBlock(buffer);
                 strcpy(buffer, "");
 
+                // then we copy into the newly empty buffer with the remainder 
+                // of the string we initially split
                 strcpy(buffer, &ptr[sizeLeft]);
                 sizeLeft = BLOCK_SIZE - strlen(buffer);
 
-
             }else {
+                // the size of value at ptr is smaller than size of buffer
+                // add to buffer!
                 strcat(buffer, ptr);
                 sizeLeft = BLOCK_SIZE - strlen(buffer);
             }
-            
-
-
             ptr = getNext();
-        }
-        else {
+        }else {
+            // in the case that buffer is not filled up but there is some
+            // string inside of buffer, it still needs to be committed
             commitBlock(buffer);
             break;
         }
     }
     
-
-    
-   
-    
-
-  
-
 
     free(myInfo);
     free(buffer);
